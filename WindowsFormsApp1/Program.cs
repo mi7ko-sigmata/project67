@@ -14,13 +14,16 @@ namespace WindowsFormsApp1
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // 1. Създаваме и показваме формата за играчите
+            // 1. Създаваме и показваме формата за Играчи
             PlayersForm playersForm = new PlayersForm();
-            playersForm.Show(); // .Show() я отваря, но не блокира кода надолу
+            playersForm.Show();
 
-            // 2. Стартираме главната форма (за клубовете)
-            // Когато затвориш Form1, цялата програма ще спре (и PlayersForm ще се затвори).
+            // 2. Създаваме и показваме формата за Трансфери
+            TransfersForm transfersForm = new TransfersForm();
+            transfersForm.Show();
+
+            // 3. Стартираме програмата официално с формата за Клубове (горе вляво)
             Application.Run(new Form1());
         }
     }
-}
+}   

@@ -11,9 +11,63 @@ namespace WindowsFormsApp1
         public Form1()
         {
             InitializeComponent();
+            StyleUI(); // <--- Добавяш това тук
         }
 
         // 1. ЗАРЕЖДАНЕ (LIST)
+        private void StyleUI()
+        {
+            // Общ шрифт и фон на формата
+            this.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 247, 252);
+
+            // Минаваме през абсолютно всички елементи във формата
+            foreach (System.Windows.Forms.Control ctrl in this.Controls)
+            {
+                // Ако елементът е БУТОН:
+                if (ctrl is System.Windows.Forms.Button btn)
+                {
+                    btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+                    btn.FlatAppearance.BorderSize = 0;
+                    btn.ForeColor = System.Drawing.Color.White;
+                    btn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+                    btn.Cursor = System.Windows.Forms.Cursors.Hand;
+
+                    // Оцветяваме го според текста му!
+                    if (btn.Text.Contains("Изтрий") || btn.Text.Contains("Изчисти"))
+                        btn.BackColor = System.Drawing.Color.FromArgb(220, 53, 69); // Червено
+                    else if (btn.Text.Contains("Редактирай"))
+                    {
+                        btn.BackColor = System.Drawing.Color.FromArgb(255, 193, 7); // Жълто
+                        btn.ForeColor = System.Drawing.Color.White; // Черен текст за жълтия бутон
+                    }
+                    else if (btn.Text.Contains("Зареди") || btn.Text.Contains("Търси"))
+                        btn.BackColor = System.Drawing.Color.FromArgb(0, 123, 255); // Синьо
+                    else
+                        btn.BackColor = System.Drawing.Color.FromArgb(40, 167, 69); // Зелено за "Добави" и всичко останало
+                }
+                // Ако елементът е ТАБЛИЦА (DataGridView):
+                else if (ctrl is System.Windows.Forms.DataGridView dgv)
+                {
+                    dgv.BackgroundColor = System.Drawing.Color.White;
+                    dgv.BorderStyle = System.Windows.Forms.BorderStyle.None;
+                    dgv.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+                    dgv.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 120, 215);
+                    dgv.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
+                    dgv.RowHeadersVisible = false;
+                    dgv.EnableHeadersVisualStyles = false;
+                    dgv.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+                    dgv.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(41, 50, 65);
+                    dgv.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+                    dgv.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+                    dgv.ColumnHeadersHeight = 35;
+                    dgv.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 249, 250);
+                }
+            }
+        }
+
+
+
         private void LoadData()
         {
             try
