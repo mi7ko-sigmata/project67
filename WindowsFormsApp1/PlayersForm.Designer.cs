@@ -61,7 +61,7 @@
             this.cboClubFilter.Name = "cboClubFilter";
             this.cboClubFilter.Size = new System.Drawing.Size(120, 21);
             this.cboClubFilter.TabIndex = 20;
-            this.cboClubFilter.SelectedIndexChanged += new System.EventHandler(this.cboClubFilter_SelectedIndexChanged);
+            
             // 
             // cboPositionFilter
             // 
